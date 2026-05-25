@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== 全局基础 ===== */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0f;
+  min-height: 100dvh;
+}
+
+/* ===== 噪声纹理覆盖层 ===== */
+.noise-overlay::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ===== CRT 扫描线 ===== */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 998;
+  overflow: hidden;
+}
+
+.scanlines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  animation: scanLine 8s linear infinite;
+}
+
+/* ===== 网格背景 ===== */
+.grid-bg {
+  background-size: 30px 30px;
+  background-image:
+    linear-gradient(rgba(57, 255, 20, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 255, 20, 0.03) 1px, transparent 1px);
+}
+
+/* ===== 故障文字 ===== */
+.glitch-text {
+  text-shadow:
+    2px 0 #ff1493,
+    -2px 0 #00ffff;
+}
+
+.glitch-text:hover {
+  animation: glitchText 0.2s ease-in-out infinite;
+}
+
+/* ===== 荧光卡片 ===== */
+.card-neon {
+  background: rgba(18, 18, 31, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(57, 255, 20, 0.2);
+  transition: all 0.3s ease;
+}
+
+.card-neon:hover {
+  border-color: rgba(57, 255, 20, 0.6);
+  box-shadow:
+    0 0 15px rgba(57, 255, 20, 0.1),
+    0 0 30px rgba(57, 255, 20, 0.05),
+    inset 0 0 15px rgba(57, 255, 20, 0.02);
+  transform: perspective(600px) rotateX(2deg) rotateY(-2deg);
+}
+
+/* ===== 荧光按钮 ===== */
+.btn-acid {
+  background: transparent;
+  border: 1px solid #39ff14;
+  color: #39ff14;
+  text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-acid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(57, 255, 20, 0.05);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-acid:hover {
+  box-shadow:
+    0 0 15px #39ff14,
+    0 0 40px rgba(57, 255, 20, 0.4),
+    0 0 80px rgba(57, 255, 20, 0.1);
+  animation: shake 0.5s ease-in-out;
+}
+
+.btn-acid:hover::before {
+  opacity: 1;
+}
+
+.btn-hotpink {
+  background: transparent;
+  border: 1px solid #ff1493;
+  color: #ff1493;
+  text-shadow: 0 0 8px rgba(255, 20, 147, 0.5);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-hotpink:hover {
+  box-shadow:
+    0 0 15px #ff1493,
+    0 0 40px rgba(255, 20, 147, 0.4),
+    0 0 80px rgba(255, 20, 147, 0.1);
+  animation: wiggle 0.3s ease-in-out;
+}
+
+/* ===== 选项按钮 ===== */
+.option-btn {
+  background: rgba(18, 18, 31, 0.7);
+  border: 1px solid rgba(57, 255, 20, 0.15);
+  color: #ccc;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.option-btn:hover {
+  border-color: rgba(57, 255, 20, 0.5);
+  color: #39ff14;
+  background: rgba(57, 255, 20, 0.05);
+  transform: translateX(4px);
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.1);
+}
+
+.option-btn:active {
+  transform: scale(0.98);
+}
+
+/* ===== 进度条 ===== */
+.progress-fill {
+  background: linear-gradient(90deg, #39ff14, #ff1493);
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.5), 0 0 20px rgba(57, 255, 20, 0.2);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== 涂鸦装饰线条 ===== */
+.doodle-line {
+  position: absolute;
+  border: 1px solid;
+  border-radius: 50%;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* ===== 滚动条美化 ===== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #39ff14;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff1493;
+}
+
+/* ===== 分享海报 modal ===== */
+.poster-overlay {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+}
+
+/* ===== 柱子动画 ===== */
+.bar-animate {
+  transition: height 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== 打字机光标 ===== */
+.cursor-blink::after {
+  content: '_';
+  animation: flicker 0.8s ease-in-out infinite;
+  color: #39ff14;
+}
+
+/* ===== 移动端安全区域 ===== */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
